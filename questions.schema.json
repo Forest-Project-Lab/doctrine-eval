@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frozen repo-QA question set (doctrine evaluation, Phase 0 output)",
+  "description": "One file per repository. Frozen BEFORE doctrine is applied. Each item carries the question, an objective gold answer, and a machine scoring rule. The answering agent (Phase 1) must emit an <ANSWER>{...}</ANSWER> block whose JSON matches the category's answer payload; score.py parses that.",
+  "type": "object",
+  "required": ["repo", "repo_path", "frozen", "questions"],
+  "properties": {
+    "repo": { "type": "string", "description": "short repo name/label" },
+    "repo_path": { "type": "string", "description": "absolute path to the target repo at freeze time" },
+    "frozen": { "type": "boolean", "description": "true once the owner has verified every gold and locked the set. Phase 1 refuses to run unless true." },
+    "frozen_at": { "type": "string", "description": "YYYY-MM-DD" },
+    "doctrine_applied": { "type": "boolean", "description": "must be false at freeze time (questions generated from the raw/OFF repo)" },
+    "git_head": { "type": "string", "description": "HEAD sha at freeze time, for reproducibility" },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["qid", "category", "question", "gold", "scoring", "source", "verified"],
+        "properties": {
+          "qid": { "type": "string", "description": "stable id, e.g. cat6-003" },
+          "category": {
+            "type": "string",
+            "enum": ["single_source", "impact_set", "traceability", "non_goals", "currency", "localization"]
+          },
+          "question": { "type": "string", "description": "exact wording asked in BOTH ON and OFF conditions" },
+          "gold": {
+            "type": "object",
+            "description": "category-specific ground truth. Shapes: set_f1/id_set -> {items:[...]}; value_match -> {value:'', defined_in:''}; keypoint_recall -> {items:[...]}",
+            "properties": {
+              "items": { "type": "array", "items": { "type": "string" } },
+              "value": { "type": "string" },
+              "defined_in": { "type": "string" }
+            }
+          },
+          "scoring": {
+            "type": "object",
+            "required": ["method"],
+            "properties": {
+              "method": {
+                "type": "string",
+                "enum": ["set_f1", "id_set", "value_match", "keypoint_recall"],
+                "description": "set_f1: F1 over normalized item sets (paths/symbols). id_set: extract IDs by regex then F1. value_match: term + defining-file match. keypoint_recall: fuzzy recall of gold key points."
+              },
+              "id_regex": { "type": "string", "description": "for id_set, e.g. '\\b(?:REQ|SPEC|ICD|ADR|IMPL|TEST|DATA)-\\d+\\b'" },
+              "path_match": { "type": "string", "enum": ["strict", "basename"], "default": "strict" },
+              "term_weight": { "type": "number", "default": 0.5, "description": "value_match: weight on term vs defining-file" }
+            }
+          },
+          "answer_format": {
+            "type": "string",
+            "description": "human-readable description of the <ANSWER> JSON the agent must emit; the harness derives the strict shape from scoring.method but this documents it",
+            "default": "auto"
+          },
+          "source": {
+            "type": "string",
+            "description": "provenance: 'git:sha=<sha>' (deterministic, cat6), 'llm_draft' (needs verification), or 'dep_graph'/'registry' (doctrine-native, deterministic)"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "owner has confirmed the gold is correct against the raw repo. Must be true for the item to count."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

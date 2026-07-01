@@ -1,0 +1,5 @@
+{"repo":"demo","qid":"cat2-001","condition":"off","trial":1,"input_tokens":5000,"output_tokens":120,"cache_read_tokens":0,"cache_creation_tokens":0,"turns":4,"latency_s":12.3,"cost_usd":0.03,"answer":"影響するのは以下です。\n<ANSWER>{\"items\": [\"src/a.py\", \"./src/b.py\"]}</ANSWER>"}
+{"repo":"demo","qid":"cat1-001","condition":"off","trial":1,"input_tokens":3000,"output_tokens":40,"turns":2,"latency_s":6.1,"answer":"正式名称は「投影」。ただし場所は誤答。\n<ANSWER>{\"value\": \"投影\", \"defined_in\": \"docs/wrong.md\"}</ANSWER>"}
+{"repo":"demo","qid":"cat3-001","condition":"off","trial":1,"input_tokens":8000,"output_tokens":90,"turns":5,"latency_s":15.0,"answer":"関連idは SPEC-006 と IMPL-006 です(TESTは見落とし)。\n<ANSWER>{\"items\": [\"SPEC-006\", \"IMPL-006\"]}</ANSWER>"}
+{"repo":"demo","qid":"cat4-001","condition":"off","trial":1,"input_tokens":4000,"output_tokens":60,"turns":3,"latency_s":9.0,"answer":"<ANSWER>{\"items\": [\"違反を100%防ぐことはしない\"]}</ANSWER>"}
+{"repo":"demo","qid":"cat2-001","condition":"off","trial":2,"input_tokens":5200,"output_tokens":110,"turns":4,"latency_s":11.0,"answer":"回答ブロックを出し忘れたケース(採点0になるはず)。"}

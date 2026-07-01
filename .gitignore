@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# 計測の出力物（_smoke/ の固定フィクスチャは残す）
+/results*.jsonl
+/scored*.csv

@@ -1,0 +1,4 @@
+# Phase 1 harness only. gen_category6.py and score.py are stdlib-only.
+# Python 3.10+ required by the SDK.
+claude-agent-sdk>=0.1
+# The `claude` CLI must also be installed and authenticated (ANTHROPIC_API_KEY or your usual auth).

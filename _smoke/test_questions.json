@@ -1,0 +1,44 @@
+{
+  "repo": "demo",
+  "repo_path": "/tmp/demo",
+  "frozen": true,
+  "doctrine_applied": false,
+  "questions": [
+    {
+      "qid": "cat2-001",
+      "category": "impact_set",
+      "question": "foo を変えると影響する箇所は?",
+      "gold": {"items": ["src/a.py", "src/b.py"]},
+      "scoring": {"method": "set_f1", "path_match": "strict"},
+      "source": "llm_draft",
+      "verified": true
+    },
+    {
+      "qid": "cat1-001",
+      "category": "single_source",
+      "question": "『投影』の正式名称と定義場所は?",
+      "gold": {"value": "投影", "defined_in": "docs/_system/glossary.md"},
+      "scoring": {"method": "value_match", "term_weight": 0.5},
+      "source": "llm_draft",
+      "verified": true
+    },
+    {
+      "qid": "cat3-001",
+      "category": "traceability",
+      "question": "REQ-002 に対応する仕様/実装/テストの id は?",
+      "gold": {"items": ["SPEC-006", "IMPL-006", "TEST-006"]},
+      "scoring": {"method": "id_set", "id_regex": "\\b[A-Z]+-\\d+\\b"},
+      "source": "llm_draft",
+      "verified": true
+    },
+    {
+      "qid": "cat4-001",
+      "category": "non_goals",
+      "question": "この体系がやらないことは?",
+      "gold": {"items": ["意味的重複の最終判断はしない", "違反を100%防ぐことはしない"]},
+      "scoring": {"method": "keypoint_recall", "fuzzy_threshold": 0.6},
+      "source": "llm_draft",
+      "verified": true
+    }
+  ]
+}

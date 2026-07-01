@@ -1,0 +1,6 @@
+repo,qid,category,condition,trial,score,parsed,input_tokens,output_tokens,cache_read_tokens,cache_creation_tokens,turns,latency_s,cost_usd
+demo,cat2-001,impact_set,off,1,1.0,True,5000,120,0,0,4,12.3,0.03
+demo,cat1-001,single_source,off,1,0.5,True,3000,40,,,2,6.1,
+demo,cat3-001,traceability,off,1,0.8,True,8000,90,,,5,15.0,
+demo,cat4-001,non_goals,off,1,0.5,True,4000,60,,,3,9.0,
+demo,cat2-001,impact_set,off,2,0.0,False,5200,110,,,4,11.0,
